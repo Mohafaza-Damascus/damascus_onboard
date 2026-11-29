@@ -646,7 +646,7 @@ window.DAMASCUS_SERVICES = [
     "createdAt": "2026-11-10T20:27:55.695839Z",
     "updatedAt": "2026-11-10T20:27:55.695839Z",
     "id": "es-1a1c72557c4",
-    "name": "استعلام عن عملية دفع",
+    "name": "استعلام وتسديد رسوم جباية محققة  ",
     "directorate": "مديرية الشؤون المالية",
     "description": "ستتوفر هذه الخدمة الإلكترونية قريبا.",
     "papers": "صورة هوية",
@@ -1452,5 +1452,38 @@ window.DAMASCUS_SERVICES = [
     "createdAt": "2026-11-02T09:36:09.874Z",
     "updatedAt": "2026-11-02T09:36:09.874Z",
     "image": "/images/services/building-committee.jpg"
-  }
+  },
+   {
+    "createdAt": "2026-11-10T20:27:55.695839Z",
+    "updatedAt": "2026-11-10T20:27:55.695839Z",
+    "id": "es-1a1c72557c21",
+    "name": "طلب صورة عن عقد استثمار",
+    "directorate": "مديرية الشؤون المالية",
+    "description": "",
+    "papers": "صورة هوية",
+    "fees": "مجاني",
+    "stages": " ",
+    "requestPlace": "إلكتروني",
+    "electronicDirectorate": "مديرية المالية",
+    "serviceUrl": "../../home/service.html?id=97",
+    "physicalPlace": "",
+    "image": "/images/services/payment.jpg"
+  },
+  {
+    "createdAt": "2026-11-10T20:27:55.695839Z",
+    "updatedAt": "2026-11-10T20:27:55.695839Z",
+    "id": "es-1a1c72557c22",
+    "name": "طلب صورة عن أمر صرف",
+    "directorate": "مديرية الشؤون المالية",
+    "description": "ستتوفر هذه الخدمة الإلكترونية قريبا.",
+    "papers": " ",
+    "fees": "مجاني",
+    "stages": " ",
+    "requestPlace": "إلكتروني",
+    "electronicDirectorate": "مديرية المالية",
+    "serviceUrl": "../../home/service.html?id=98",
+    "physicalPlace": "",
+    "image": "/images/services/payment.jpg"
+  },
+  
 ];
