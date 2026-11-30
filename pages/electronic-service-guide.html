@@ -3,13 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
     <title>دليل الخدمة الإلكترونية - محافظة دمشق</title>
-
     <link rel="icon" href="../images/brand/logo.png" type="image/png" />
     <link rel="stylesheet" href="../css/global.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
     <style>
       :root {
         --sd-primary: var(--green-900);
@@ -22,12 +22,10 @@
         --sd-muted: #66736c;
         --sd-soft: #f2f0ea;
       }
-
       body {
         position: relative;
         isolation: isolate;
       }
-
       .sd-layout {
         display: grid;
         grid-template-columns: minmax(0, 1fr) 320px;
@@ -35,11 +33,9 @@
         column-gap: 32px;
         padding-bottom: 48px;
       }
-
       .sd-layout.is-missing {
         grid-template-columns: minmax(0, 1fr);
       }
-
       .sd-hero {
         grid-column: 1;
         grid-row: 1;
@@ -49,18 +45,13 @@
         clip-path: none;
         border-bottom: 1px solid #be9c5a;
       }
-
-     
-
       .sd-hero__head {
         display: flex;
         flex-wrap: wrap;
         align-items: flex-start;
         justify-content: space-between;
         gap: 16px 10px;
-       
       }
-
       .sd-hero h1 {
         font-size: clamp(26px, 3vw, 34px);
         font-weight: 700;
@@ -68,13 +59,11 @@
         color: var(--sd-primary);
         overflow-wrap: anywhere;
       }
-
       .sd-hero__actions {
         display: flex;
         flex-shrink: 0;
         gap: 8px;
       }
-
       .sd-hero__desc {
         max-width: 72ch;
         margin-top: 12px;
@@ -84,7 +73,6 @@
         white-space: pre-line;
         overflow-wrap: anywhere;
       }
-
       .sd-copy {
         display: inline-flex;
         align-items: center;
@@ -95,11 +83,9 @@
         color: var(--sd-accent);
         cursor: pointer;
       }
-
       .sd-copy:hover span {
         text-decoration: underline;
       }
-
       .sd-btn {
         display: inline-flex;
         align-items: center;
@@ -117,49 +103,39 @@
           color 0.2s ease;
         cursor: pointer;
       }
-
       .sd-btn--primary {
         background: var(--sd-primary);
         color: #fff;
         border: none;
       }
-
       .sd-btn--primary:hover {
         background: var(--sd-primary-hover);
         color: #fff;
       }
-
       .sd-btn--soft {
         width: 100%;
         background: var(--sd-soft);
         color: #064239;
       }
-
       .sd-btn--soft:hover {
         background: #e8e5dc;
       }
-
       .sd-link {
         display: flex;
         align-items: center;
-       
         width: fit-content;
-      
         padding-inline-start: 10px;
         font-size: 14px;
         color: var(--sd-accent);
       }
-
       .sd-link:hover {
         text-decoration: underline;
       }
-
-    .sd-aside-section .sd-link .fa-arrow-up-right-from-square {
-  font-size: 10px !important;
-  width: auto;
-  margin-right:3px;
-}
-
+      .sd-aside-section .sd-link .fa-arrow-up-right-from-square {
+        font-size: 10px !important;
+        width: auto;
+        margin-right: 3px;
+      }
       .sd-btn:focus-visible,
       .sd-copy:focus-visible,
       .sd-tab:focus-visible,
@@ -168,7 +144,6 @@
         outline: 2px solid var(--sd-accent);
         outline-offset: 3px;
       }
-
       .sd-aside {
         position: relative;
         z-index: 1;
@@ -183,15 +158,12 @@
         box-shadow: var(--shadow-sm);
         min-width: 0;
       }
-
       .sd-facts {
         display: flex;
         flex-direction: column;
         font-weight: 700;
         color: #064239;
-       
       }
-
       .sd-fact dt,
       .sd-aside-section h2 {
         display: flex;
@@ -201,7 +173,6 @@
         font-weight: 700;
         color: var(--text);
       }
-
       .sd-fact dt i,
       .sd-aside-section h2 i {
         width: 18px;
@@ -209,7 +180,6 @@
         text-align: center;
         color: var(--sd-accent);
       }
-
       .sd-fact dd {
         margin-top: 10px;
         padding-inline-start: 28px;
@@ -219,41 +189,34 @@
         white-space: pre-line;
         overflow-wrap: anywhere;
       }
-
       .sd-divider {
         height: 1px;
         border: 0;
         background: var(--sd-line);
         margin: 15px 0;
       }
-
       .sd-main {
         grid-column: 1;
         grid-row: 2;
         min-width: 0;
         padding-top: 5px;
       }
-
       .sd-tabs {
         display: none;
       }
-
       .sd-sections {
         display: flex;
         flex-direction: column;
         gap: 12px;
       }
-
       .sd-section {
         display: block;
         min-width: 0;
         padding: 0 0 6px;
       }
-
       .sd-section:last-child {
         border-bottom: none;
       }
-
       .sd-section-title {
         margin-bottom: 0;
         font-size: 19px;
@@ -261,18 +224,15 @@
         line-height: 1.5;
         color: var(--sd-primary);
       }
-
       .sd-section .sd-list {
         margin: 0;
       }
-
       .sd-list {
         list-style: none;
         counter-reset: sd-item;
         padding: 0;
         margin: 0;
       }
-
       .sd-list li {
         display: flex;
         gap: 6px;
@@ -284,7 +244,6 @@
         overflow-wrap: anywhere;
         counter-increment: sd-item;
       }
-
       .sd-list li::before {
         content: counter(sd-item) "-";
         flex-shrink: 0;
@@ -292,34 +251,28 @@
         font-weight: 700;
         color: var(--sd-primary);
       }
-
       .sd-empty {
         padding: 8px 0;
         color: var(--sd-muted);
         line-height: 1.8;
       }
-
       #guideFees {
         list-style: none !important;
         counter-reset: none !important;
         padding: 0 !important;
         margin: 0 !important;
       }
-
       #guideFees li {
         list-style: none !important;
         counter-increment: none !important;
       }
-
       #guideFees li::before,
       #guideFees li::after {
         content: none !important;
       }
-
       #guideFees li::marker {
         content: none !important;
       }
-
       .sd-missing {
         display: none;
         padding: 28px 24px;
@@ -329,23 +282,19 @@
         text-align: center;
         color: var(--sd-muted);
       }
-
       .sd-missing .sd-btn {
         width: auto;
         margin-top: 16px;
       }
-
       .sd-layout.is-missing .sd-missing {
         display: block;
       }
-
       .sd-layout.is-missing .sd-hero__actions,
       .sd-layout.is-missing .sd-copy,
       .sd-layout.is-missing .sd-aside,
       .sd-layout.is-missing .sd-main > .sd-sections {
         display: none;
       }
-
       .sd-feedback {
         margin-top: 32px;
         margin-bottom: 56px;
@@ -355,7 +304,6 @@
         border-radius: 16px;
         background: #fff;
       }
-
       .sd-feedback__icon {
         display: grid;
         place-items: center;
@@ -367,14 +315,12 @@
         font-size: 18px;
         color: var(--sd-accent);
       }
-
       .sd-feedback h2 {
         margin-top: 16px;
         font-size: 18px;
         font-weight: 700;
         color: var(--text);
       }
-
       .sd-feedback p {
         margin-top: 8px;
         font-size: 15px;
@@ -479,23 +425,19 @@
           display: block;
         }
       }
-
       .sd-start-service,
       .sd-back {
         width: 100%;
       }
-
       .sd-start-service {
         margin-bottom: 10px;
       }
-
       .sd-start-service.is-soon,
       .sd-start-service.is-soon:hover {
         background: #c9a24a;
         cursor: default;
         pointer-events: none;
       }
-
       #guideDescription {
         width: 50%;
         max-height: 100px;
@@ -507,7 +449,6 @@
         line-height: 1.8;
         text-align: right;
       }
-
       #guidePapers,
       #guideSteps {
         list-style: none;
@@ -515,7 +456,6 @@
         padding: 0;
         margin: 0;
       }
-
       #guidePapers li,
       #guideSteps li {
         display: flex;
@@ -527,7 +467,6 @@
         line-height: 1.8;
         counter-increment: sd-item;
       }
-
       #guidePapers li::before,
       #guideSteps li::before {
         content: counter(sd-item) "-";
@@ -536,7 +475,6 @@
         color: var(--sd-primary);
         font-weight: 700;
       }
-
       #guidePapers .sd-list,
       #guideSteps .sd-list {
         list-style: none !important;
@@ -544,7 +482,6 @@
         padding: 0;
         margin: 0;
       }
-
       #guidePapers .sd-list li,
       #guideSteps .sd-list li {
         display: flex;
@@ -556,7 +493,6 @@
         font-size: 16px;
         line-height: 1.8;
       }
-
       #guidePapers .sd-list li::before,
       #guideSteps .sd-list li::before {
         content: counter(sd-item) "-" !important;
@@ -565,12 +501,10 @@
         color: var(--sd-primary);
         font-weight: 700;
       }
-
       #guidePapers .sd-list li::marker,
       #guideSteps .sd-list li::marker {
         content: "" !important;
       }
-
       .sd-hero__head {
         display: flex;
         align-items: center;
@@ -578,28 +512,23 @@
         gap: 16px;
         flex-wrap: nowrap;
       }
-
       .sd-hero__head h1 {
         min-width: 0;
         margin: 0;
       }
-
       .sd-hero__head .sd-start-service {
         flex-shrink: 0;
         width: auto;
         margin: 0;
       }
-
       @media (max-width: 600px) {
         .sd-hero__head {
           flex-wrap: wrap;
         }
-
         .sd-hero__head .sd-start-service {
           width: 100%;
         }
       }
-
       .sd-hero__actions {
         display: flex;
         flex-direction: column;
@@ -607,115 +536,95 @@
         gap: 8px;
         flex-shrink: 0;
       }
-
       .sd-hero__actions .sd-start-service {
         width: 100%;
         margin: 0;
       }
-
       .sd-hero__actions .sd-copy {
         width: 100%;
         justify-content: center;
         margin-top: 15px;
       }
-
       .sd-aside-section {
         margin-top: 10px;
-        
       }
       .sd-fact {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
-
-.sd-fact dt,
-.sd-fact dd {
-    margin: 0;
-    display: inline;
-}
-.sd-link {
-    font-size: 10px;
-  
-}
-.sd-aside-section h2 .sd-link {
-  margin: 0;
-  padding: 0;
- gap: 0px;
-}
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .sd-fact dt,
+      .sd-fact dd {
+        margin: 0;
+        display: inline;
+      }
+      .sd-link {
+        font-size: 10px;
+      }
+      .sd-aside-section h2 .sd-link {
+        margin: 0;
+        padding: 0;
+        gap: 0px;
+      }
     </style>
     <script src="../js/i18n.js"></script>
   </head>
-
   <body class="electronic-service-guide-page">
     <div id="site-header" data-active="خدمات"></div>
-
     <main>
       <div class="container sd-layout" id="electronicServiceLayout">
         <header class="sd-hero">
-        
-
           <div class="sd-hero__head">
             <h1 id="guideTitle">جارٍ تحميل تفاصيل الخدمة...</h1>
-
             <div class="sd-hero__actions">
-              <a class="sd-btn sd-btn--primary sd-start-service" id="startServiceBtn" href="#">
+              <a
+                class="sd-btn sd-btn--primary sd-start-service"
+                id="startServiceBtn"
+                href="#"
+              >
                 ابدأ الخدمة
                 <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
               </a>
-
               <button type="button" class="sd-copy" id="copyGuideLinkBtn">
                 <i class="fa-regular fa-copy" aria-hidden="true"></i>
                 <span aria-live="polite">نسخ رابط الخدمة</span>
               </button>
             </div>
           </div>
-
           <p class="sd-hero__desc" id="guideDescription"></p>
         </header>
-
         <aside class="sd-aside" aria-label="معلومات الخدمة">
-          <a class="sd-btn sd-btn--soft sd-back" href="electronic-services.html">
+          <a
+            class="sd-btn sd-btn--soft sd-back"
+            href="electronic-services.html"
+          >
             <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
             العودة
           </a>
           <hr class="sd-divider" />
           <dl class="sd-facts" id="guideFacts"></dl>
-
-           <section class="sd-aside-section">
+          <section class="sd-aside-section">
             <h2>
               <i class="fa-regular fa-envelope" aria-hidden="true"></i>
-              
-                <a class="sd-link" href="contact.html">
-               التعليقات والاقتراحات
-            </a>
+              <a class="sd-link" href="contact.html"> التعليقات والاقتراحات </a>
             </h2>
-          
-           
           </section>
-
-
-          
         </aside>
-
         <section class="sd-main" aria-label="تفاصيل الخدمة">
           <div class="sd-sections">
             <section class="sd-section" id="guideFeesSection">
               <h2 class="sd-section-title">الرسوم :</h2>
               <ol class="sd-list" id="guideFees"></ol>
             </section>
-
             <section class="sd-section" id="guidePapersSection">
               <h2 class="sd-section-title">الأوراق المطلوبة :</h2>
               <ol class="sd-list" id="guidePapers"></ol>
             </section>
-
             <section class="sd-section" id="guideStepsSection">
               <h2 class="sd-section-title">الخطوات :</h2>
               <ol class="sd-list" id="guideSteps"></ol>
             </section>
           </div>
-
           <div class="sd-missing" id="guideMissing" hidden>
             <p>دليل خدمة <strong id="missingServiceName"></strong></p>
             <a class="sd-btn sd-btn--soft" href="electronic-services.html">
@@ -725,30 +634,29 @@
           </div>
         </section>
       </div>
-
       <section class="container" aria-labelledby="esgFeedbackTitle">
         <div class="sd-feedback">
           <span class="sd-feedback__icon">
             <i class="fa-regular fa-envelope" aria-hidden="true"></i>
           </span>
-
-
-          <p>لأي استفسار أو ملاحظات حول هذه الخدمة، يسعدنا تواصلك مع المساعد الذكي.</p>
-
+          <p>
+            لأي استفسار أو ملاحظات حول هذه الخدمة، يسعدنا تواصلك مع المساعد
+            الذكي.
+          </p>
           <a class="sd-btn sd-btn--primary" href="#" id="open-ai-chat">
             المساعد الذكي
           </a>
         </div>
       </section>
     </main>
-
     <div id="site-footer"></div>
-
     <script src="../js/global.js"></script>
-    <script src="../js/load-data.js" data-file="services-form/services-list.js"></script>
+    <script
+      src="../js/load-data.js"
+      data-file="services-form/services-list.js"
+    ></script>
     <script src="services-form/services-store.js"></script>
     <script src="../js/electronic-service-guide.js"></script>
     <script src="../js/ai-chat.js"></script>
-    
   </body>
 </html>
