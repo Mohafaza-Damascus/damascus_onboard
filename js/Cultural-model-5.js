@@ -5,19 +5,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const title = section.querySelector(".dm-tunnel__title");
     const cards = Array.from(section.querySelectorAll(".dm-tunnel__card"));
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const srList = section.querySelector(".dm-tunnel__sr");
     const total = cards.length;
-
-    const layout = cards.map((_, i) => {
-      const a = i * 137.5 * (Math.PI / 180);
-      return {
-        cos: Math.cos(a),
-        sin: Math.sin(a),
-        rx: 0.4 + (i % 3) * 0.08,
-        ry: 0.36 + (i % 2) * 0.08,
-        rot: (i % 2 === 0 ? 1 : -1) * (3 + (i % 5) * 2),
-      };
-    });
+    if (!title || !total) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
     const lerp = (a, b, t) => a + (b - a) * t;
@@ -25,112 +16,239 @@ document.addEventListener("DOMContentLoaded", () => {
     const map = (v, xs, ys) => {
       if (v <= xs[0]) return ys[0];
       for (let k = 1; k < xs.length; k++) {
-        if (v <= xs[k]) return lerp(ys[k - 1], ys[k], (v - xs[k - 1]) / (xs[k] - xs[k - 1]));
+        if (v <= xs[k]) {
+          return lerp(
+            ys[k - 1],
+            ys[k],
+            (v - xs[k - 1]) / (xs[k] - xs[k - 1]),
+          );
+        }
       }
       return ys[ys.length - 1];
     };
 
-    const DURATION = 5500;
-    const NUDGE = 0.22;
-    let shown = 0,
-      elapsed = 0,
-      last = 0;
-    let px = 0,
-      py = 0,
-      pxT = 0,
-      pyT = 0;
-    let visible = false,
-      raf = 0,
-      playing = false,
-      nudged = false;
+    const DURATION = Math.max(5500, total * 480);
+    const ACTIVE_CARDS = 12;
+    const span = clamp(
+      ACTIVE_CARDS / (total + ACTIVE_CARDS),
+      0.22,
+      0.55,
+    );
+    if (srList) {
+      srList.replaceChildren();
+
+      cards.forEach((card) => {
+        const name = card.querySelector("strong");
+        if (!name) return;
+
+        const li = document.createElement("li");
+        li.textContent = name.textContent.trim();
+
+        srList.appendChild(li);
+      });
+    }
+
+    const layout = cards.map((_, i) => {
+      const angle = i * 137.5 * (Math.PI / 180);
+
+      return {
+        cos: Math.cos(angle),
+        sin: Math.sin(angle),
+
+        rx: 0.42 + (i % 4) * 0.065,
+        ry: 0.36 + (i % 3) * 0.07,
+
+        rot: (i % 2 === 0 ? 1 : -1) * (3 + (i % 5) * 2),
+      };
+    });
+
+    let shown = 0;
+    let elapsed = 0;
+    let last = 0;
+
+    let px = 0;
+    let py = 0;
+    let pxT = 0;
+    let pyT = 0;
+
+    let visible = false;
+    let raf = 0;
+    let playing = false;
+    let nudged = false;
 
     function draw() {
-      const w = window.innerWidth,
-        h = window.innerHeight;
+      const w = Math.max(1, window.innerWidth);
+      const h = Math.max(1, window.innerHeight);
+
       const mobile = w < 768;
-      const farZ = mobile ? -1200 : -1700,
-        nearZ = mobile ? 350 : 500;
+
+      const farZ = mobile ? -1200 : -1700;
+      const nearZ = mobile ? 350 : 500;
+
       const pan = mobile ? 20 : 45;
-      const span = 0.55;
 
       cards.forEach((card, i) => {
         const L = layout[i];
-        const start = (i / total) * (1 - span);
+
+        // توزيع البطاقات على كامل مدة العرض
+        const start =
+          total === 1
+            ? 0
+            : (i / (total - 1)) * (1 - span);
+
         const local = clamp((shown - start) / span);
+
         const z = lerp(farZ, nearZ, local);
-        const x = L.cos * w * L.rx - px * pan;
-        const y = L.sin * h * L.ry - py * pan;
-        card.style.opacity = map(local, [0, 0.18, 0.82, 0.98], [0, 1, 1, 0]).toFixed(3);
-        card.style.transform = `translate3d(calc(-50% + ${x}px), calc(-50% + ${y}px), ${z}px) rotateZ(${L.rot}deg)`;
+
+let x = L.cos * w * L.rx - px * pan;
+let y = L.sin * h * L.ry - py * pan;
+
+const name = card.querySelector("strong")?.textContent.trim();
+
+const farNames = [
+  "مدينة السحر والشعر",
+  "قلب العروبة النابض",
+  "عروس الدنيا",
+  "لؤلؤة الشرق",
+  "الشام الشريف",
+  "تماسقو",
+];
+
+if (farNames.includes(name)) {
+  const distance = Math.hypot(x, y) || 1;
+  const minDistance = mobile ? 320 : 470;
+
+  if (distance < minDistance) {
+    const push = minDistance - distance;
+
+    x += (x / distance) * push;
+    y += (y / distance) * push;
+  }
+  const maxX = Math.max(0, w / 2 - card.offsetWidth / 2 - 24);
+  const maxY = Math.max(0, h / 2 - card.offsetHeight / 2 - 24);
+
+  x = clamp(x, -maxX, maxX);
+  y = clamp(y, -maxY, maxY);
+}
+
+        card.style.opacity = map(
+          local,
+          [0, 0.14, 0.82, 0.98],
+          [0, 1, 1, 0],
+        ).toFixed(3);
+
+        card.style.transform =
+          `translate3d(calc(-50% + ${x}px), calc(-50% + ${y}px), ${z}px) rotateZ(${L.rot}deg)`;
       });
 
-      title.style.transform = `scale(${map(shown, [0, 0.4], [0.7, 1])})`;
-      title.style.opacity = map(shown, [0, 0.12], [0.25, 1]);
+      title.style.transform =
+        `scale(${map(shown, [0, 0.4], [0.7, 1])})`;
+
+      title.style.opacity =
+        map(shown, [0, 0.12], [0.25, 1]);
     }
 
     function nudge() {
       if (nudged) return;
+
       nudged = true;
+
       if (window.scrollY > 40 || !visible) return;
-      window.scrollBy({ top: Math.round(window.innerHeight * NUDGE), behavior: "smooth" });
+
+      window.scrollBy({
+        top: Math.round(window.innerHeight * 0.22),
+        behavior: "smooth",
+      });
     }
 
     function frame(now) {
       raf = 0;
-      if (last) elapsed += Math.min(now - last, 100);
+
+      if (last) {
+        elapsed += Math.min(now - last, 100);
+      }
+
       last = now;
+
       shown = clamp(elapsed / DURATION);
+
       px = lerp(px, pxT, 0.08);
       py = lerp(py, pyT, 0.08);
+
       draw();
+
       if (shown >= 1) {
         playing = false;
         nudge();
         return;
       }
-      if (visible && !document.hidden) raf = requestAnimationFrame(frame);
+
+      if (visible && !document.hidden) {
+        raf = requestAnimationFrame(frame);
+      }
     }
 
     function play() {
       if (raf || !visible || document.hidden) return;
+
       if (!playing) {
         playing = true;
         elapsed = 0;
       }
+
       last = 0;
       raf = requestAnimationFrame(frame);
     }
 
-    if (!reduce) {
-      window.addEventListener(
-        "pointermove",
-        (e) => {
-          pxT = (e.clientX / window.innerWidth - 0.5) * 2;
-          pyT = (e.clientY / window.innerHeight - 0.5) * 2;
-        },
-        { passive: true },
-      );
-      window.addEventListener("resize", draw);
-      document.addEventListener("visibilitychange", () => {
-        if (playing) play();
-      });
+    function handleResize() {
 
-      if ("IntersectionObserver" in window) {
-        new IntersectionObserver(
-          (entries) => {
-            visible = entries.some((en) => en.isIntersecting);
-            if (visible) play();
-          },
-          { threshold: 0.6 },
-        ).observe(section);
-      } else {
-        visible = true;
-        play();
-      }
       draw();
-    } else {
+    }
+
+    draw();
+
+    window.addEventListener("resize", handleResize, { passive: true });
+
+    if (reduce) {
       shown = 0.45;
       draw();
+      return;
+    }
+
+    window.addEventListener(
+      "pointermove",
+      (e) => {
+        pxT = (e.clientX / window.innerWidth - 0.5) * 2;
+        pyT = (e.clientY / window.innerHeight - 0.5) * 2;
+      },
+      { passive: true },
+    );
+
+    // إيقاف الحركة مؤقتاً عند إخفاء الصفحة واستئنافها عند العودة
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        if (raf) cancelAnimationFrame(raf);
+
+        raf = 0;
+        last = 0;
+      } else if (playing && visible) {
+        last = 0;
+        raf = requestAnimationFrame(frame);
+      }
+    });
+
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(
+        (entries) => {
+          visible = entries.some((entry) => entry.isIntersecting);
+
+          if (visible) play();
+        },
+        { threshold: 0.6 },
+      ).observe(section);
+    } else {
+      visible = true;
+      play();
     }
   })();
 
@@ -613,8 +731,15 @@ document.addEventListener("DOMContentLoaded", () => {
       fan.innerHTML = data
         .map(
           (item, i) => `
-                <a class="dm-fan__card" data-index="${i}" href="landmark.html?id=${item.id}" aria-label="${item.name}">
-                    <img src="${item.image}" alt="${item.alt || item.name}" loading="lazy" draggable="false">
+          <a
+            class="dm-fan__card"
+            data-index="${i}"
+            href="${item.youtubeUrl || 'https://www.youtube.com/'}"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="${item.name} - مشاهدة على YouTube"
+          >      
+          <img src="${item.image}" alt="${item.alt || item.name}" loading="lazy" draggable="false">
                     <span class="dm-fan__name">${item.name}</span>
                 </a>`,
         )
@@ -759,14 +884,6 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!entered) return;
         hovered = offsetOf(i);
         render();
-      });
-
-      card.addEventListener("click", (e) => {
-        const pairIdx = Math.floor(i / 2);
-        if (pairIdx !== current) {
-          e.preventDefault();
-          goTo(pairIdx);
-        }
       });
     });
 
@@ -1099,7 +1216,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (entry.isIntersecting) {
               entry.target.classList.add("is-in-view");
-            } else {
+              if (entry.target.id === "damascus-numbers") {
+                sectionObserver.unobserve(entry.target);
+              }
+            } else if (entry.target.id !== "damascus-numbers") {
               entry.target.classList.remove("is-in-view");
             }
           });
@@ -1158,4 +1278,10 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }
   })();
+  const planetsBtn = document.querySelector('[data-end-card="planets"]');
+  if (planetsBtn) {
+    planetsBtn.addEventListener("click", () => {
+      window.location.href = "gates-planets.html";
+    });
+  }
 });

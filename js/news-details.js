@@ -1,4 +1,4 @@
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
   const NEWS_TYPES = {
     news: "خبر",
     activity: "أنشطة المحافظة",
@@ -47,17 +47,33 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const detailsUrl = (item) =>
     `news-details.html?id=${encodeURIComponent(item.id)}`;
-  const typeLabel = (item) => NEWS_TYPES[item.type] || item.type || "";
+  const typeLabel = (item) =>
+    NEWS_TYPES[item.type] || item.categoryName || item.type || "";
   const typeBadge = (item) =>
     `<span class="news-type" data-kind="${escapeHtml(item.type)}">${escapeHtml(typeLabel(item))}</span>`;
 
-  const news = (Array.isArray(window.NEWS_DATA) ? window.NEWS_DATA : [])
-    .slice()
-    .sort((a, b) => String(b.date).localeCompare(String(a.date)));
-
   const articleEl = document.getElementById("newsArticle");
+  articleEl.innerHTML = `<p class="article-loading">جاري تحميل الخبر...</p>`;
+
+  let news = [];
+  try {
+    news = await window.NewsAPI.fetchNews();
+  } catch (err) {
+    console.error("Failed to load news details from API:", err);
+    document.title = "تعذّر تحميل الخبر - محافظة دمشق";
+    articleEl.innerHTML = `
+      <div class="article-missing">
+        <h1>تعذّر تحميل الخبر</h1>
+        <p>حدث خطأ أثناء الاتصال بالخادم، يرجى المحاولة لاحقاً.</p>
+        <a href="news.html">العودة</a>
+      </div>`;
+    document.getElementById("articleSidebar").hidden = true;
+    document.getElementById("relatedNews").hidden = true;
+    return;
+  }
+
   const id = new URLSearchParams(window.location.search).get("id");
-  const item = news.find((n) => n.id === id);
+  const item = news.find((n) => String(n.id) === String(id));
 
   if (!item) {
     document.title = "الخبر غير موجود - محافظة دمشق";
@@ -99,19 +115,18 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     articleEl.innerHTML = `
+      <div class="article-back-wrap">
+        <a href="news.html" class="article-back-link" aria-label="العودة إلى صفحة الأخبار">
+          <span>العودة</span>
+          <svg class="article-back-icon" viewBox="0 0 24 24" width="18" height="18"
+            fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"></path>
+            <path d="m12 5 7 7-7 7"></path>
+          </svg>
+        </a>
+      </div>
 
-     <div class="article-back-wrap">
-  <a href="news.html" class="article-back-link" aria-label="العودة إلى صفحة الأخبار">
-    <span>العودة</span>
-    <svg class="article-back-icon" viewBox="0 0 24 24" width="18" height="18"
-      fill="none" stroke="currentColor" stroke-width="2"
-      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M5 12h14"></path>
-      <path d="m12 5 7 7-7 7"></path>
-    </svg>
-  </a>
-</div>
-      
       <h1 class="article-title">${escapeHtml(title)}</h1>
       ${item.desc ? `<p class="article-lead">${escapeHtml(item.desc)}</p>` : ""}
 

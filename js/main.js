@@ -45,13 +45,20 @@
   let [gateCur, gateNext] = hero.querySelectorAll(".gate__img");
   const animEls = Array.from(hero.querySelectorAll("[data-anim]"));
   const ui = {
-      kicker: $('[data-field="kicker"]'),
-      name: $('[data-field="name"]'),
-      link: $('[data-field="link"]'),
-      bullets: $(".bullets"),
-      arrow: $(".hint__arrow"),
-      live: $("#live"),
+    kicker: $('[data-field="kicker"]'),
+    name: $('[data-field="name"]'),
+    link: $('[data-field="link"]'),
+    bullets: $(".bullets"),
+    arrow: $(".hint__arrow"),
+    live: $("#live"),
+    endScreen: $("#gatesEnd"),
+    endStatus: $("#gatesEndStatus"),
   };
+
+  const endCards = ui.endScreen
+    ? Array.from(ui.endScreen.querySelectorAll("[data-end-card]"))
+    : [];
+    
   let bullets = [];
 
   const renderer = DG.createRenderer($(".hero__bg"), { onSwitch: () => measure() });
@@ -314,10 +321,23 @@
     ui.live.textContent = s.name || "";
 }
 
-  function updateNav(i) {
-    bullets.forEach((b, j) => b.setAttribute("aria-current", j === i ? "true" : "false"));
-    gateBtn.setAttribute("aria-label", "انتقل إلى " + slides[(i + 1) % slides.length].name);
+function updateNav(i) {
+  bullets.forEach((b, j) => {
+    b.setAttribute("aria-current", j === i ? "true" : "false");
+  });
+
+  if (i === slides.length - 1) {
+    gateBtn.setAttribute(
+      "aria-label",
+      "انتقل إلى خيارات استكشاف أبواب دمشق",
+    );
+  } else {
+    gateBtn.setAttribute(
+      "aria-label",
+      "انتقل إلى " + slides[i + 1].name,
+    );
   }
+}
 
   function textIn(delay) {
     animEls.forEach((el, k) => {
@@ -455,7 +475,147 @@
   let transition = null;
   let busy = false;
   let visible = true;
+  let endScreenActive = false;
 
+  function showEndCards() {
+  if (busy || endScreenActive || !current || !ui.endScreen) return;
+
+  busy = true;
+  endScreenActive = true;
+
+  hero.classList.add("is-busy");
+
+  gateOut(gateCur);
+
+  animEls.forEach((el, k) => {
+    stop(el);
+
+    el.animate(
+      [
+        { opacity: 1, transform: "translateY(0)" },
+        { opacity: 0, transform: "translateY(-14px)" },
+      ],
+      {
+        duration: T.textOut,
+        delay: k * T.stagger * 0.5,
+        easing: EASE.in3,
+        fill: "forwards",
+      },
+    );
+  });
+
+  setTimeout(() => {
+    hero.classList.add("is-end");
+
+    ui.endScreen.hidden = false;
+    ui.endScreen.setAttribute("aria-hidden", "false");
+
+    if (ui.endStatus) {
+      ui.endStatus.textContent = "اختر أحد المسارات للمتابعة.";
+    }
+
+    endCards.forEach((card, i) => {
+      stop(card);
+
+      card.animate(
+        [
+          {
+            opacity: 0,
+            transform: "translateY(18px)",
+          },
+          {
+            opacity: 1,
+            transform: "translateY(0)",
+          },
+        ],
+        {
+          duration: T.textIn,
+          delay: i * T.stagger,
+          easing: EASE.out3,
+          fill: "both",
+        },
+      );
+    });
+
+    if (ui.live) {
+      ui.live.textContent = "انتهت جولة أبواب دمشق. اختر أحد المسارات للمتابعة.";
+    }
+
+    hero.classList.remove("is-busy");
+    busy = false;
+
+    endCards[0]?.focus({ preventScroll: true });
+  }, T.gateOut);
+}
+
+function hideEndCards() {
+  if (!endScreenActive) return;
+
+  endScreenActive = false;
+
+  ui.endScreen.hidden = true;
+  ui.endScreen.setAttribute("aria-hidden", "true");
+
+  hero.classList.remove("is-end");
+
+  endCards.forEach((card) => {
+    stop(card);
+    card.classList.remove("is-selected");
+    card.setAttribute("aria-pressed", "false");
+  });
+
+  stop(gateCur);
+
+  gateCur.style.removeProperty("opacity");
+  gateCur.style.removeProperty("transform");
+  gateCur.style.removeProperty("filter");
+
+  animEls.forEach((el) => {
+    stop(el);
+    el.style.removeProperty("opacity");
+    el.style.removeProperty("transform");
+  });
+
+  fill(index);
+  gateIn(gateCur, 0);
+  textIn(0);
+
+  if (ui.endStatus) {
+    ui.endStatus.textContent = "اختر أحد المسارات للمتابعة.";
+  }
+}
+
+endCards.forEach((card) => {
+  card.addEventListener("click", () => {
+
+    if (card.dataset.endCard === "closed") {
+      window.location.href = "closed-gates.html";
+      return;
+    }
+    if (card.dataset.endCard === "filter") {
+      window.location.href = "damascus-gates-directory.html";
+      return;
+    }
+    endCards.forEach((item) => {
+      item.classList.remove("is-selected");
+      item.setAttribute("aria-pressed", "false");
+    });
+
+    card.classList.add("is-selected");
+    card.setAttribute("aria-pressed", "true");
+
+    const title =
+      card.querySelector(".gates-end__card-title")?.textContent.trim() || "";
+
+    if (ui.endStatus) {
+      ui.endStatus.textContent = `تم اختيار: ${title}`;
+    }
+
+    if (ui.live) {
+      ui.live.textContent = `تم اختيار ${title}`;
+    }
+  });
+});
   const kb = (src, t) => (src.isVideo ? 1 : 1.05 + 0.035 * Math.sin(t * 0.16 + (src.phase || 0)));
 
   function frame(now) {
@@ -506,8 +666,12 @@
   }
 
   async function goTo(i) {
+    if (busy || !current) return;
     i = (i + slides.length) % slides.length;
-    if (busy || i === index || !current) return;
+    if (endScreenActive) {
+      hideEndCards();
+    }
+    if (i === index) return;
     busy = true;
     hero.classList.add("is-busy");
 
@@ -524,7 +688,15 @@
     source((i + 1) % slides.length);
   }
 
-  const next = () => goTo(index + 1);
+  const next = () => {
+    if (index === slides.length - 1) {
+      showEndCards();
+      return;
+    }
+
+    goTo(index + 1);
+  };
+
   const prev = () => goTo(index - 1);
 
   let suppressClick = false;
@@ -538,6 +710,7 @@
   document.addEventListener("keydown", (e) => {
     if (!visible || e.altKey || e.ctrlKey || e.metaKey) return;
     if (e.target.closest && e.target.closest("input, textarea, select, [contenteditable], #quotesBook")) return;
+    if (endScreenActive && ui.endScreen?.contains(e.target)) return;
     if (e.key === "ArrowLeft") {
       e.preventDefault();
       isRTL() ? next() : prev();
@@ -550,7 +723,7 @@
 
   let start = null;
   hero.addEventListener("pointerdown", (e) => {
-    if (e.pointerType === "mouse") return;
+    if (endScreenActive || e.pointerType === "mouse") return;
     start = { x: e.clientX, y: e.clientY };
   });
   hero.addEventListener("pointerup", (e) => {

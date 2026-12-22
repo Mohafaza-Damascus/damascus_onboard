@@ -1,6 +1,6 @@
 const NEWS_DETAILS_PAGE = new URL("../pages/news-details.html", document.currentScript.src);
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
   const NEWS_TYPES = { news: "خبر", activity: "أنشطة المحافظة", decision: "قرار" };
   const LATEST_COUNT = 10;
 
@@ -16,14 +16,38 @@ document.addEventListener("DOMContentLoaded", () => {
       (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch],
     );
 
-  const newsData = (Array.isArray(window.NEWS_DATA) ? window.NEWS_DATA : [])
-    .slice()
-    .sort((a, b) => String(b.date).localeCompare(String(a.date)));
-
   const typeBadge = (item) =>
-    `<span class="news-type" data-kind="${escapeHtml(item.type)}">${escapeHtml(NEWS_TYPES[item.type] || item.type)}</span>`;
+    `<span class="news-type" data-kind="${escapeHtml(item.type)}">${escapeHtml(NEWS_TYPES[item.type] || item.categoryName || item.type)}</span>`;
 
   const latestList = document.querySelector(".accordion");
+  const allNewsGrid = document.querySelector(".news-grid");
+  const emptyMsg = document.getElementById("newsEmpty");
+
+  if (emptyMsg) {
+    emptyMsg.textContent = "جاري تحميل الأخبار...";
+    emptyMsg.hidden = false;
+  }
+
+  let newsData = [];
+  try {
+    newsData = await window.NewsAPI.fetchNews();
+  } catch (err) {
+    console.error("Failed to load news from API:", err);
+    if (latestList) {
+      latestList.closest(".news-section").hidden = true;
+      document.querySelector(".section-divider")?.setAttribute("hidden", "");
+    }
+    if (emptyMsg) {
+      emptyMsg.textContent = "تعذّر تحميل الأخبار حالياً، يرجى المحاولة لاحقاً.";
+      emptyMsg.hidden = false;
+    }
+    return;
+  }
+
+  if (emptyMsg) {
+    emptyMsg.textContent = "لا توجد أخبار ضمن هذه الفلترة.";
+  }
+
   if (latestList) {
     latestList.innerHTML = newsData
       .slice(0, LATEST_COUNT)
@@ -64,7 +88,6 @@ document.addEventListener("DOMContentLoaded", () => {
     return date.toLocaleDateString("ar-SY-u-nu-latn", { day: "numeric", month: "long", year: "numeric" });
   };
 
-  const allNewsGrid = document.querySelector(".news-grid");
   if (allNewsGrid) {
     allNewsGrid.innerHTML = newsData
       .map(
@@ -118,7 +141,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const grid = document.querySelector(".news-grid");
   const moreBtn = document.getElementById("newsMore");
   const moreWrap = document.getElementById("newsMoreWrap");
-  const emptyMsg = document.getElementById("newsEmpty");
   const filterButtons = document.querySelectorAll(".news-filter");
 
   const parseDate = (value) => {
