@@ -55,8 +55,8 @@ document.addEventListener("DOMContentLoaded", () => {
         cos: Math.cos(angle),
         sin: Math.sin(angle),
 
-        rx: 0.38 + (i % 4) * 0.055,
-        ry: 0.30 + (i % 3) * 0.06,
+        rx: 0.42 + (i % 4) * 0.065,
+        ry: 0.36 + (i % 3) * 0.07,
 
         rot: (i % 2 === 0 ? 1 : -1) * (3 + (i % 5) * 2),
       };
@@ -1216,7 +1216,10 @@ if (farNames.includes(name)) {
 
             if (entry.isIntersecting) {
               entry.target.classList.add("is-in-view");
-            } else {
+              if (entry.target.id === "damascus-numbers") {
+                sectionObserver.unobserve(entry.target);
+              }
+            } else if (entry.target.id !== "damascus-numbers") {
               entry.target.classList.remove("is-in-view");
             }
           });
@@ -1275,4 +1278,10 @@ if (farNames.includes(name)) {
       });
     }
   })();
+  const planetsBtn = document.querySelector('[data-end-card="planets"]');
+  if (planetsBtn) {
+    planetsBtn.addEventListener("click", () => {
+      window.location.href = "gates-planets.html";
+    });
+  }
 });

@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#edebe0" />
+    <meta
+      name="description"
+      content="فهرس تفاعلي لأبواب دمشق ومداخلها التاريخية، مع تصنيف بحسب العصر والجهة والحالة ونطاق الموقع."
+    />
+    <title>أبواب دمشق عبر العصور | دمشق</title>
+
+    <link rel="icon" href="../images/brand/logo.png" type="image/png" />
+    <link rel="stylesheet" href="../css/global.css" />
+    <link rel="stylesheet" href="../css/legacy-pages.css" />
+    <link rel="stylesheet" href="../css/closed-gates.css" />
+    <link rel="stylesheet" href="../css/damascus-gates-directory.css" />
+
+    <script src="../js/i18n.js" defer></script>
+    <script src="../js/global.js" defer></script>
+    <script src="../js/damascus-gates-data.js" defer></script>
+    <script src="../js/damascus-gates-directory.js" defer></script>
+  </head>
+
+  <body class="legacy-page closed-gates-page gates-directory-page">
+    <div id="site-header" data-active="ثقافة و سياحة"></div>
+
+    <main class="cg-page">
+      <section class="cg-hero" aria-labelledby="gd-page-title">
+        <div class="cg-container cg-hero__inner">
+          <a href="Cultural-model-5.html#damascus-gates" class="article-back-link" aria-label="العودة إلى النظرة الثقافية">
+            <span>العودة</span>
+            <svg class="article-back-icon" viewBox="0 0 24 24" width="18" height="18"
+              fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="m12 5 7 7-7 7"></path>
+            </svg>
+          </a>
+
+          <div class="cg-hero__content">
+            <h1 id="gd-page-title">
+              أبوابُ دمشق
+              <span>عبر العصور</span>
+            </h1>
+            <p class="cg-hero__description">
+              استكشف أبواب سور المدينة والمداخل التي حفظتها النصوص، إلى جانب مداخل القلعة والجامع والأرباض.
+              استخدم الفلاتر للوصول إلى الباب بحسب عصره أو جهته أو حال الشاهد التاريخي.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <div class="cg-container cg-content">
+        <section class="cg-section" id="gates-directory" aria-labelledby="gd-section-title">
+          <header class="cg-section__header gd-section-header">
+            <div>
+              <h2 id="gd-section-title">ابحث اكثر عن أبواب دمشق</h2>
+              <hr>
+            <p class="cg-section__intro">
+              تتضمن القائمة الأبواب المعروفة على السور، والأسماء التي بقيت في الروايات، ومداخل القلعة والجامع، وأبواب الأحياء خارج السور.
+              لا يعني ورود عصر في بطاقة ما أنه تاريخ بناء الباب، فقد يكون تاريخ ذكره أو تجديده أو تغيّر وظيفته.
+            </p>
+              
+            </div>
+
+          </header>
+
+          <div class="gd-filter-panel" aria-label="فلاتر الأبواب">
+            
+            <div class="gd-search-field">
+              <label for="gd-search">البحث في الأسماء والتفاصيل</label>
+              <div class="gd-search-wrap">
+                <span class="gd-search-icon" aria-hidden="true">⌕</span>
+                <input
+                  id="gd-search"
+                  type="search"
+                  placeholder="مثلاً: باب توما، باب النصر، القلعة..."
+                  autocomplete="off"
+                />
+                <button type="button" id="gd-clear-search" class="gd-clear-search" aria-label="مسح البحث" hidden>×</button>
+              </div>
+            </div>
+
+            <div class="gd-filter-grid">
+              <div class="gd-filter-field">
+                <label for="gd-era">العصر الزمني</label>
+                <select id="gd-era">
+                  <option value="">جميع العصور</option>
+                  <option>العصر الآرامي والآشوري</option>
+                  <option>العصر الهلنستي</option>
+                  <option>العصر الروماني</option>
+                  <option>الفتح الإسلامي والعصر الأموي</option>
+                  <option>العصران العباسي والفاطمي</option>
+                  <option>العصران السلجوقي والزنكي</option>
+                  <option>العصر الأيوبي</option>
+                  <option>العصر المملوكي</option>
+                  <option>العصر العثماني</option>
+                  <option>القرن التاسع عشر</option>
+                  <option>القرن العشرين</option>
+                  <option>القرن الحادي والعشرين</option>
+                  <option>غير مؤرخ بدقة</option>
+                </select>
+              </div>
+
+              <div class="gd-filter-field">
+                <label for="gd-direction">الجهة أو الموضع</label>
+                <select id="gd-direction">
+                  <option value="">جميع الجهات</option>
+                  <option>الشرق</option>
+                  <option>الغرب</option>
+                  <option>الجنوب</option>
+                  <option>الجنوب الشرقي</option>
+                  <option>الشمال</option>
+                  <option>الشمال الشرقي</option>
+                  <option>الشمال الغربي</option>
+                  <option>داخل المدينة</option>
+                  <option>قلعة دمشق</option>
+                  <option>الجامع الأموي</option>
+                  <option>خارج السور</option>
+                  <option>غير محدد</option>
+                </select>
+              </div>
+
+              <div class="gd-filter-field">
+                <label for="gd-status">الحالة التاريخية</label>
+                <select id="gd-status">
+                  <option value="">جميع الحالات</option>
+                  <option>قائم</option>
+                  <option>قائم مع تغييرات</option>
+                  <option>مغلق أو مسدود</option>
+                  <option>مزال أو مرتبط بروايات إزالة</option>
+                  <option>موضع غير محسوم</option>
+                  <option>فرضية أثرية</option>
+                  <option>مداخل منشآت أخرى</option>
+                  <option>اسم أو فرضية غير مؤكدة</option>
+                </select>
+              </div>
+
+              <div class="gd-filter-field">
+                <label for="gd-scope">نطاق المدخل</label>
+                <select id="gd-scope">
+                  <option value="">جميع أنواع المداخل</option>
+                  <option>سور المدينة</option>
+                  <option>مداخل تاريخية غير محسومة</option>
+                  <option>روايات غير مسماة</option>
+                  <option>القلعة</option>
+                  <option>الجامع الأموي</option>
+                  <option>الأرباض خارج السور</option>
+                </select>
+              </div>
+            </div>
+
+
+          </div>
+
+          <div class="cg-card-grid cg-card-grid--two gd-card-grid" id="gd-card-grid" aria-live="polite"></div>
+
+          <div class="gd-empty-state" id="gd-empty-state" hidden>
+            <span class="gd-empty-mark" aria-hidden="true">⌕</span>
+            <h3>لا توجد أبواب مطابقة</h3>
+            <p>جرّب تغيير العصر أو الجهة أو الحالة، أو امسح عبارة البحث.</p>
+            <button type="button" id="gd-empty-reset">إظهار جميع الأبواب</button>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <div id="site-footer"></div>
+  </body>
+</html>

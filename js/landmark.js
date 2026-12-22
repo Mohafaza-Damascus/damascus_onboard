@@ -61,7 +61,19 @@ if (item.group === "damascus-gates") {
     .join("");
 
   $("lmStory").innerHTML = (item.story || []).map((p) => `<p>${p}</p>`).join("");
+  const refsSection = $("lmReferencesSection");
+    const refsList = $("lmReferences");
+    const refs = Array.isArray(item.references) ? item.references : [];
 
+    if (refsSection && refsList) {
+      if (refs.length > 0) {
+        refsList.innerHTML = refs.map((ref) => `<li>${ref}</li>`).join("");
+        refsSection.hidden = false;
+      } else {
+        refsList.innerHTML = "";
+        refsSection.hidden = true;
+      }
+    }
   const photos = item.gallery || [];
   const main = $("lmMain");
   const track = $("lmTrack");
