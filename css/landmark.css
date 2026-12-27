@@ -61,15 +61,18 @@ body {
 }
 
 .lm__back {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 10px;
-  margin-bottom: clamp(10px, 3vw, 20px);
-  
+  margin: 0 0 clamp(12px, 3vw, 20px) auto;
+  padding: 0;
   color: var(--green);
   font-weight: 600;
   text-decoration: none;
-  padding-right: 1030px;
+}
+
+.lm__back p {
+  margin: 0;
 }
 
 .lm__back:hover {
@@ -290,6 +293,12 @@ body {
   transition: left 0.3s ease-in-out;
 }
 
+.lm__story,
+.lm__gallery,
+.lm__references {
+  max-width: 860px;
+  margin: clamp(40px, 6vw, 64px) auto 0;
+}
 .lm__pager-link:hover .dm-arrow--right .dm-arrow__icon {
   left: calc(100% - 26px);
 }
@@ -501,4 +510,89 @@ body {
 .lm-carousel__thumb.is-active {
   width: 120px;
   margin-inline: 2px;
+}
+
+
+html,
+body {
+  overflow-x: clip;
+}
+
+@media (max-width: 768px) {
+  .lm {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 96px 16px 48px !important;
+    overflow-x: clip !important;
+  }
+
+  .lm__back {
+    padding-right: 0 !important;
+    margin-bottom: 16px !important;
+  }
+
+  .lm__hero {
+    height: clamp(300px, 54vh, 460px);
+    border-radius: 18px;
+  }
+
+  .lm__hero,
+  .lm__body,
+  .lm__story,
+  .lm__gallery,
+  .lm__references {
+    max-width: 100% !important;
+    overflow-wrap: anywhere;
+  }
+
+  .lm__pager {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 10px !important;
+    align-items: center !important;
+    padding-top: 20px !important;
+  }
+
+  .lm__pager-link {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    min-width: 0 !important;
+    padding: 8px 4px !important;
+  }
+
+  .lm__pager-link--next {
+    justify-content: flex-end !important;
+    align-self: auto !important;
+    text-align: left !important;
+  }
+
+  .lm__pager .dm-arrow {
+    --size: 36px;
+    --grow: 36px;
+    flex-shrink: 0;
+  }
+
+  .lm__pager-link:hover .dm-arrow__line {
+    width: 0;
+  }
+
+  .lm__pager-link:hover .dm-arrow__icon {
+    left: 50%;
+  }
+
+  .lm__pager-text {
+    min-width: 0;
+  }
+
+  .lm__pager-text small {
+    font-size: 11px !important;
+  }
+
+  .lm__pager-text strong {
+    display: block;
+    font-size: 13px !important;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
 }
