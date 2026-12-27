@@ -879,9 +879,11 @@ if (farNames.includes(name)) {
       return dot;
     });
 
+const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
     cards.forEach((card, i) => {
       card.addEventListener("mouseenter", () => {
-        if (!entered) return;
+        if (!entered || !canHover) return;
         hovered = offsetOf(i);
         render();
       });
@@ -1216,17 +1218,13 @@ if (farNames.includes(name)) {
 
             if (entry.isIntersecting) {
               entry.target.classList.add("is-in-view");
-              if (entry.target.id === "damascus-numbers") {
-                sectionObserver.unobserve(entry.target);
-              }
-            } else if (entry.target.id !== "damascus-numbers") {
-              entry.target.classList.remove("is-in-view");
+              sectionObserver.unobserve(entry.target);
             }
           });
         },
         {
-          threshold: 0.14,
-          rootMargin: "0px 0px -6% 0px",
+          threshold: 0.05,
+          rootMargin: "0px 0px -4% 0px",
         },
       );
 
