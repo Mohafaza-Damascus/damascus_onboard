@@ -311,7 +311,6 @@ body {
   max-width: 1100px;
   margin: 0 auto;
   padding: clamp(32px, 5vw, 56px) clamp(16px, 5vw, 64px) clamp(48px, 6vw, 80px);
-  border-top: 1px solid var(--border);
 }
 
 .era__pager-link {
@@ -1131,5 +1130,54 @@ body {
 
   .era-evidence__card {
     transition: none;
+  }
+}
+
+/* تثبيت دوائر التقليب والخط */
+.era-evidence__controls {
+  position: absolute;
+  bottom: -58px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  width: max-content;
+  direction: ltr;
+  z-index: 5;
+}
+
+/* الخط الوحيد أسفل دوائر التقليب */
+.era-evidence__controls::after {
+  content: "";
+  position: absolute;
+  top: calc(100% + 18px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(990px, 90vw);
+  height: 1px;
+  background: var(--border);
+}
+/* ضبط عنوان العصر والكارد على شاشات اللابتوب القصيرة */
+@media (max-height: 800px) {
+
+  .era-story__scene .era__intro {
+    top: 2%;
+    z-index: 30;
+  }
+
+  .era-story__scene .era__intro .era__name {
+    font-size: clamp(27px, 3.5vw, 46px);
+  }
+
+  .era-story__scene .era__intro .era__period {
+    margin-top: 8px;
+    font-size: clamp(17px, 1.8vw, 23px);
+  }
+
+  .era-story__card {
+    top: 65%;
+    height: min(480px, 60vh);
   }
 }
