@@ -1159,7 +1159,7 @@ body {
   height: 1px;
   background: var(--border);
 }
-/* ضبط عنوان العصر والكارد على شاشات اللابتوب القصيرة */
+/* ضبط الكارد والعنوان على الشاشات القصيرة */
 @media (max-height: 800px) {
 
   .era-story__scene .era__intro {
@@ -1177,7 +1177,12 @@ body {
   }
 
   .era-story__card {
-    top: 65%;
-    height: min(480px, 60vh);
+    top: 50%;
+    height: min(560px, 78vh);
+    padding-top: 12px;
+  }
+
+  .era-story__card h2 {
+    margin-top: 8px;
   }
 }
