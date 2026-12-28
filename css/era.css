@@ -1,3 +1,4 @@
+
 @font-face {
   font-family: "Qomra";
   src:
@@ -6,6 +7,7 @@
   font-weight: 400;
   font-display: swap;
 }
+
 @font-face {
   font-family: "Qomra";
   src:
@@ -14,6 +16,7 @@
   font-weight: 500;
   font-display: swap;
 }
+
 @font-face {
   font-family: "Qomra";
   src:
@@ -22,6 +25,7 @@
   font-weight: 700;
   font-display: swap;
 }
+
 @font-face {
   font-family: "Qomra";
   src:
@@ -54,18 +58,27 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* =========================================
+   ERA INTRO
+========================================= */
+
 .era__back {
-  position: absolute;
-  top: 116px;
-  inset-inline-start: clamp(16px, 4vw, 48px);
-  z-index: 5;
-  display: inline-flex;
+  position: relative;
+  display: flex;
   align-items: center;
+  justify-content: flex-end;
   gap: 10px;
+  width: min(1050px, 90%);
+  margin: 8px auto 0;
+  padding: 8px 0;
   color: var(--green);
   font-weight: 600;
   text-decoration: none;
-  padding-right: 1190px;
+  z-index: 30;
+}
+
+.era__back p {
+  margin: 0;
 }
 
 .era__back:hover {
@@ -85,8 +98,8 @@ body {
 .era__name {
   margin: 0;
   color: var(--green-dark);
-  font-size: clamp(44px, 7.5vw, 116px);
-  font-weight: 900;
+  font-size: clamp(28px, 4vw, 60px);
+  font-weight: 800;
   line-height: 1.05;
 }
 
@@ -102,6 +115,10 @@ body {
     transform: translateY(6px);
   }
 }
+
+/* =========================================
+   ERA JOURNEY
+========================================= */
 
 .era-journey {
   --track-h: min(36vw, 72vh);
@@ -195,6 +212,7 @@ body {
 .era-stop--top {
   top: 0;
 }
+
 .era-stop--bottom {
   top: 50%;
   display: flex;
@@ -215,6 +233,7 @@ body {
   bottom: 0;
   transform-origin: center bottom;
 }
+
 .era-stop--bottom .era-stop__stem {
   top: 0;
   bottom: 0;
@@ -234,6 +253,7 @@ body {
 .era-stop--top .era-stop__dot {
   top: calc(var(--dot) / -2);
 }
+
 .era-stop--bottom .era-stop__dot {
   bottom: calc(var(--dot) / -2);
 }
@@ -259,6 +279,7 @@ body {
 }
 
 .era-stop__year {
+  display: none !important;
   color: var(--green-dark);
   font-size: clamp(20px, 2.3vw, 40px);
   font-weight: 900;
@@ -268,7 +289,7 @@ body {
 .era-stop__title {
   margin-top: 0.4vw !important;
   color: var(--gold);
-  font-size: clamp(15px, 1.35vw, 23px);
+  font-size: clamp(20px, 2.35vw, 33px);
   font-weight: 700;
 }
 
@@ -278,6 +299,10 @@ body {
   font-size: clamp(13px, 1.05vw, 17px);
   line-height: 1.75;
 }
+
+/* =========================================
+   ERA PAGER
+========================================= */
 
 .era__pager {
   display: flex;
@@ -311,6 +336,10 @@ body {
   font-size: 18px;
 }
 
+/* =========================================
+   ARROW
+========================================= */
+
 .dm-arrow {
   --size: 52px;
   --grow: 96px;
@@ -336,6 +365,7 @@ body {
 .dm-arrow--right .dm-arrow__shape {
   left: 0;
 }
+
 .dm-arrow--left .dm-arrow__shape {
   right: 0;
 }
@@ -343,9 +373,11 @@ body {
 .era__pager-link:hover .dm-arrow__shape {
   width: var(--grow);
 }
+
 .era__pager-link:hover .dm-arrow--right .dm-arrow__shape {
   border-radius: 14px 50px 50px 14px;
 }
+
 .era__pager-link:hover .dm-arrow--left .dm-arrow__shape {
   border-radius: 50px 14px 14px 50px;
 }
@@ -363,9 +395,11 @@ body {
 .dm-arrow--right .dm-arrow__line {
   left: 20px;
 }
+
 .dm-arrow--left .dm-arrow__line {
   right: 20px;
 }
+
 .era__pager-link:hover .dm-arrow__line {
   width: calc(100% - 50px);
 }
@@ -388,9 +422,627 @@ body {
 .era__pager-link:hover .dm-arrow--right .dm-arrow__icon {
   left: calc(100% - 26px);
 }
+
 .era__pager-link:hover .dm-arrow--left .dm-arrow__icon {
   left: 26px;
 }
+
+/* =========================================
+   ERA STORY — مشاهد تقليب الصفحات
+========================================= */
+
+.era-story {
+  position: relative;
+  width: 100%;
+  height: 300vh;
+  direction: rtl;
+  z-index: 5;
+}
+
+.era-story__sticky {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  perspective: 1400px;
+  perspective-origin: center center;
+  transform-style: preserve-3d;
+}
+
+/* المشهد الموجود خلف الورقة */
+
+.era-story__scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  perspective: 1400px;
+  transform-style: preserve-3d;
+  background: #e9dfcb;
+}
+
+/* ورقة العصر */
+
+.era-story__card {
+  position: absolute;
+  isolation: isolate;
+  top: 58%;
+  left: 50%;
+  width: min(1050px, 88%);
+  height: min(560px, 78vh);
+  padding: 24px clamp(55px, 8vw, 100px) 28px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #c3ab80 transparent;
+
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 600' preserveAspectRatio='none'%3E%3Cpath fill='white' d='M0 5 L100 2 L200 6 L300 1 L400 5 L500 2 L600 7 L700 3 L800 6 L900 2 L944 5 L948 20 L938 42 L952 68 L940 100 L955 132 L936 164 L950 196 L938 228 L953 260 L940 292 L951 324 L937 356 L952 388 L939 420 L954 452 L940 484 L951 516 L938 548 L948 578 L940 594 L900 597 L800 593 L700 598 L600 594 L500 599 L400 595 L300 598 L200 594 L100 599 L0 595 Z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 600' preserveAspectRatio='none'%3E%3Cpath fill='white' d='M0 5 L100 2 L200 6 L300 1 L400 5 L500 2 L600 7 L700 3 L800 6 L900 2 L944 5 L948 20 L938 42 L952 68 L940 100 L955 132 L936 164 L950 196 L938 228 L953 260 L940 292 L951 324 L937 356 L952 388 L939 420 L954 452 L940 484 L951 516 L938 548 L948 578 L940 594 L900 597 L800 593 L700 598 L600 594 L500 599 L400 595 L300 598 L200 594 L100 599 L0 595 Z'/%3E%3C/svg%3E");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+
+  filter: drop-shadow(0 12px 12px rgba(75, 49, 24, 0.28));
+
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65 .8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at center,
+      transparent 72%,
+      rgba(160, 126, 62, 0.07) 80%,
+      rgba(165, 126, 55, 0.20) 100%),
+    linear-gradient(to right,
+      rgba(151, 119, 57, .14),
+      transparent 7%),
+    linear-gradient(to left,
+      rgba(151, 119, 57, .14),
+      transparent 7%),
+    linear-gradient(to bottom,
+      rgba(165, 132, 70, .12),
+      transparent 7%,
+      transparent 93%,
+      rgba(165, 132, 70, .14)),
+    radial-gradient(ellipse at 12% 22%,
+      rgba(160, 126, 62, .18), transparent 15%),
+    radial-gradient(ellipse at 85% 72%,
+      rgba(160, 126, 62, .16), transparent 18%),
+    radial-gradient(ellipse at 48% 45%,
+      #fff5df 10%,
+      #f0dfbd 100%);
+
+  background-blend-mode:
+    multiply,
+    multiply,
+    multiply,
+    multiply,
+    multiply,
+    multiply,
+    normal;
+}
+
+.era-story__card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+
+  background:
+    radial-gradient(ellipse at 0% 50%,
+      rgba(117, 83, 43, 0.20), transparent 18%),
+    radial-gradient(ellipse at 100% 45%,
+      rgba(117, 83, 43, 0.18), transparent 20%),
+    repeating-linear-gradient(
+      8deg,
+      transparent 0px,
+      rgba(125, 99, 65, 0.035) 2px,
+      transparent 5px,
+      transparent 13px
+    );
+
+  opacity: 0.8;
+}
+
+/* الأسطوانة */
+
+.roller {
+  --roll-width: 48px;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--roll-width);
+  height: 100%;
+  transform: none;
+  z-index: 20;
+  pointer-events: none;
+  border-radius: 48% / 2%;
+
+  background: linear-gradient(
+    90deg,
+    #80603d 0%,
+    #b28b59 7%,
+    #d7b989 19%,
+    #f1dfb8 36%,
+    #ead4a9 52%,
+    #d0ac79 73%,
+    #9b7549 91%,
+    #705033 100%
+  );
+
+  box-shadow:
+    5px 5px 12px #50351e45,
+    -2px 1px 5px #60432635,
+    inset 1px 0 2px #f4e3bf88;
+}
+
+.roll-edge {
+  position: absolute;
+  width: 36px;
+  pointer-events: none;
+  z-index: 19;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #68451e38,
+    #f9e3b5aa,
+    #8b5c3033,
+    transparent
+  );
+}
+
+.roll-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  pointer-events: none;
+}
+
+.roller:before,
+.roller:after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 19px;
+  border-radius: 50%;
+
+  background: linear-gradient(
+    90deg,
+    #b38a51,
+    #ead5ac 40%,
+    #a17c50 75%,
+    #60462d
+  );
+}
+
+.roller:before {
+  top: -7px;
+}
+
+.roller:after {
+  bottom: -7px;
+}
+
+.roller i {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+
+  background: repeating-linear-gradient(
+    178deg,
+    transparent 0 65px,
+    #8d65351c 66px,
+    transparent 69px 118px
+  );
+
+  opacity: 0.8;
+}
+
+/* نص الكارد */
+
+.era-story__card h2 {
+  text-align: center;
+  font-size: clamp(20px, 2.4vw, 32px);
+  margin: 20px 0 8px;
+  color: #103c32;
+}
+
+.era-story__card h3 {
+  text-align: center;
+  font-size: 19px;
+  color: #98794a;
+  margin: 8px 0 24px;
+}
+
+.era-story__card h4 {
+  font-size: 19px;
+  margin: 20px 0 6px;
+  color: #17453a;
+}
+
+.era-story__card p {
+  font-size: 17px;
+  line-height: 2;
+  margin: 0 0 13px;
+  color: #33372d;
+  text-align: right;
+}
+
+/* النص فوق المشهد */
+
+.era-story__content {
+  width: min(1050px, 90%);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.3);
+}
+
+.era-story__content.is-changing {
+  opacity: 0;
+  filter: blur(12px);
+  transform: translate(-50%, -50%) translateY(20px);
+}
+
+.era-story__content h2 {
+  margin-bottom: 30px;
+}
+
+.era-story__content p {
+  margin: 0 auto 18px;
+  max-width: 900px;
+  font-size: clamp(1rem, 1.5vw, 1.3rem);
+  line-height: 2;
+  white-space: normal;
+}
+
+/* إخفاء وجهي الورقة البيج */
+
+.era-story__page-front,
+.era-story__page-back {
+  display: none;
+}
+
+/* الصورة الحالية هي التي ستنطوي */
+
+.era-story__background {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform, clip-path;
+}
+
+/* الخلفيات الجانبية لمشهد العصر */
+
+.era-story__side-bg {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: 35%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  opacity: 0.8;
+  z-index: 0;
+}
+
+.era-story__side-bg--left {
+  left: 0;
+  background-image:
+    linear-gradient(to right, transparent 45%, #e9dfcb),
+    url("../images/culture/eras/background-1.jpg");
+}
+
+.era-story__side-bg--right {
+  right: 0;
+  background-image:
+    linear-gradient(to left, transparent 45%, #e9dfcb),
+    url("../images/culture/eras/background-2.jpg");
+}
+
+.era-story__cards {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* =========================================
+   EVIDENCE — معرض الأدلة
+========================================= */
+
+.era-evidence {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 35px 20px;
+  margin-top: -80px;
+  transform: translateY(0);
+}
+
+.era-evidence__container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.era-evidence__header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  width: 100%;
+}
+
+.era-evidence__header::before,
+.era-evidence__header::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--gold);
+}
+
+.era-evidence__header h2 {
+  white-space: nowrap;
+  padding: 0;
+  font-size: 32px;
+  margin: 0 0 35px;
+  transform: translateY(10px);
+}
+
+.era-evidence__gallery {
+  position: relative;
+  width: min(750px, 92%);
+  min-height: 0;
+  height: 540px;
+  margin: 0 auto;
+  transform: translateY(35px);
+}
+
+/* الكاردات */
+
+.era-evidence__card {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  padding: 16px;
+  border: 1px solid rgba(177, 139, 82, 0.65);
+  border-radius: 14px;
+  background: #f8f6f0;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.14);
+  transform-origin: left center;
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+  opacity: 0;
+  pointer-events: none;
+
+  transition:
+    transform 0.8s cubic-bezier(.22,.61,.36,1),
+    opacity 0.5s ease;
+}
+
+/* الكارد الأمامي */
+
+.era-evidence__card.is-active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(0, 0) rotate(0deg) scale(1);
+  z-index: 10;
+}
+
+/* الكاردات الخلفية */
+
+.era-evidence__card.is-next {
+  opacity: 1;
+  pointer-events: none;
+  transform: translate(-12px, 10px) rotate(-2deg) scale(0.985);
+  z-index: 3;
+}
+
+.era-evidence__card.is-prev {
+  opacity: 1;
+  pointer-events: none;
+  transform: translate(-24px, 20px) rotate(-4deg) scale(0.97);
+  z-index: 2;
+}
+
+/* حركة خروج الكارد */
+
+.era-evidence__card.is-leaving {
+  opacity: 0;
+  transform: translateX(-120%) rotateY(-65deg);
+  z-index: 15;
+  pointer-events: none;
+}
+
+/* الصورة */
+
+.era-evidence__image {
+  width: 100%;
+  height: 390px;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.era-evidence__image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* معلومات الكارد */
+
+.era-evidence__info {
+  position: relative;
+  padding: 14px 0 10px;
+}
+
+.era-evidence__number {
+  display: block;
+  color: #b18b52;
+  font-size: 14px;
+  letter-spacing: 3px;
+  margin-bottom: 10px;
+}
+
+.era-evidence__info h3 {
+  color: var(--green-dark);
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+
+.era-evidence__info p {
+  color: #6d6a61;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0 0 8px;
+}
+
+.era-evidence__source {
+  display: none;
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: underline;
+}
+
+/* أزرار المعرض */
+
+.era-evidence__controls {
+  position: absolute;
+  bottom: -58px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  direction: ltr;
+}
+
+.era-evidence__arrow {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--green);
+  font-size: 20px;
+  cursor: pointer;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.era-evidence__arrow:hover {
+  background: var(--green);
+  color: white;
+  transform: scale(1.08);
+}
+
+.era-evidence__counter {
+  color: var(--green-dark);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.era-evidence__counter .separator {
+  color: var(--gold);
+  margin: 0 5px;
+}
+
+/* =========================================
+   ERA REFERENCES — المراجع
+========================================= */
+
+.era-story__card .era-references {
+  width: 100%;
+  direction: ltr;
+  text-align: left;
+  margin: -50px auto 0;
+  padding: 8px 0;
+}
+
+.era-story__card .era-references small {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: embed;
+
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.25;
+
+  margin: 0;
+  padding: 0 0 3px;
+
+  color: #a58b5c;
+  border-bottom: 1px solid rgba(165, 139, 92, 0.55);
+  box-sizing: border-box;
+}
+
+/* =========================================
+   SIDE BACKGROUND EFFECT
+========================================= */
+
+.era-story__side-bg--left,
+.era-story__side-bg--right {
+  --fade-vertical: linear-gradient(
+    to bottom,
+    transparent,
+    #000 20%,
+    #000 80%,
+    transparent
+  );
+
+  mask-image: var(--fade-side), var(--fade-vertical);
+  mask-composite: intersect;
+
+  filter: blur(2px);
+  opacity: 0.65;
+}
+
+.era-story__side-bg--left {
+  --fade-side: linear-gradient(to right, #000 55%, transparent);
+}
+
+.era-story__side-bg--right {
+  --fade-side: linear-gradient(to left, #000 55%, transparent);
+}
+
+/* مقدمة العصر داخل المشهد */
+
+.era-story__scene .era__intro {
+  position: absolute;
+  top: 7%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  z-index: 10;
+  padding: 0 20px;
+  margin: 0;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
 
 @media (max-width: 700px) {
   .era-journey {
@@ -404,25 +1056,67 @@ body {
     aspect-ratio: 3 / 4;
     border-radius: 5vw;
   }
+
   .era-stop__text {
     padding-inline-start: 6vw;
   }
+
   .era-stop__year {
     font-size: 24px;
   }
+
   .era-stop__title {
     font-size: 17px;
   }
+
   .era-stop__desc {
     font-size: 14px;
   }
+
   .era__pager {
     flex-direction: column;
   }
+
   .era__pager-link--next {
     align-self: flex-end;
   }
+
+  .era-evidence__gallery {
+    width: 88%;
+    min-height: 620px;
+  }
+
+  .era-evidence__image {
+    height: 260px;
+  }
+
+  .era-evidence__card {
+    padding: 14px;
+  }
 }
+
+@media (max-width: 768px) {
+  .era-story__content {
+    width: 90%;
+    padding: 20px;
+  }
+
+  .era-story__content h2 {
+    margin-bottom: 16px;
+  }
+
+  .era-story__content p {
+    line-height: 1.8;
+  }
+
+  .era-story__sticky {
+    perspective: 1200px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
 
 @media (prefers-reduced-motion: reduce) {
   .dm-arrow__shape,
@@ -430,5 +1124,12 @@ body {
   .dm-arrow__icon {
     transition: none;
   }
-}
 
+  .era-story__page {
+    will-change: auto;
+  }
+
+  .era-evidence__card {
+    transition: none;
+  }
+}
