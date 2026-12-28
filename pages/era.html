@@ -13,17 +13,39 @@
   </head>
   <body class="legacy-page">
     <div id="site-header" data-active="النظرة الثقافية"></div>
-    <main class="era" id="era">
       
       <a class="era__back" href="Cultural-model-5.html#damascus-history">
         <p>العودة</p>     <i class="fa-solid fa-arrow-right"></i>
       
       </a>  
-     </div>
-      <header class="era__intro">
+  
+    <main class="era" id="era">
+
+     
+      <section class="era-story" id="eraStory">
+  <div class="era-story__sticky">
+
+   <div class="era-story__scene" id="eraScene">
+
+  <div class="era-story__side-bg era-story__side-bg--left"></div>
+<div class="era-story__side-bg era-story__side-bg--right"></div>
+ <header class="era__intro">
         <h1 class="era__name" id="eraName"></h1>
         <p class="era__period" id="eraPeriod"></p>
       </header>
+
+<div class="era-story__cards" id="eraCards"></div>
+
+<div class="roll-edge" id="rollEdge"></div>
+
+<div class="roller" id="eraRoller">
+  <i></i>
+</div>
+</div>
+
+  </div>
+</section>
+
       <section class="era-journey" id="eraJourney" aria-label="أحداث العصر">
         <div class="era-journey__sticky">
           <div class="era-journey__track" id="eraTrack">
@@ -40,6 +62,42 @@
           </div>
         </div>
       </section>
+      <section class="era-evidence" id="eraEvidence">
+        <div class="era-evidence__container">
+
+          <header class="era-evidence__header">
+       
+            <h2>شواهد من العصر</h2>
+            
+          </header>
+
+          <div class="era-evidence__gallery">
+
+
+<div class="era-evidence__controls">
+
+  <button class="era-evidence__arrow era-evidence__prev" type="button" aria-label="الشاهد السابق">
+    <span>←</span>
+  </button>
+
+  <span class="era-evidence__counter">
+    <span class="current">01</span>
+    <span class="separator">/</span>
+    <span class="total">00</span>
+  </span>
+
+  <button class="era-evidence__arrow era-evidence__next" type="button" aria-label="الشاهد التالي">
+    <span>→</span>
+  </button>
+
+</div>
+
+
+</div>
+
+        </div>
+      </section>
+      
       <nav class="era__pager" aria-label="عصور أخرى">
         <a class="era__pager-link" id="eraPrev" href="#">
           <span class="dm-arrow dm-arrow--right" aria-hidden="true"
