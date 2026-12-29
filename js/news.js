@@ -1,6 +1,6 @@
 const NEWS_DETAILS_PAGE = new URL("../pages/news-details.html", document.currentScript.src);
 
-document.addEventListener("DOMContentLoaded", async () => {
+document.addEventListener("DOMContentLoaded", () => {
   const NEWS_TYPES = { news: "خبر", activity: "أنشطة المحافظة", decision: "قرار" };
   const LATEST_COUNT = 10;
 
@@ -23,26 +23,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   const allNewsGrid = document.querySelector(".news-grid");
   const emptyMsg = document.getElementById("newsEmpty");
 
-  if (emptyMsg) {
-    emptyMsg.textContent = "جاري تحميل الأخبار...";
-    emptyMsg.hidden = false;
-  }
-
-  let newsData = [];
-  try {
-    newsData = await window.NewsAPI.fetchNews();
-  } catch (err) {
-    console.error("Failed to load news from API:", err);
-    if (latestList) {
-      latestList.closest(".news-section").hidden = true;
-      document.querySelector(".section-divider")?.setAttribute("hidden", "");
-    }
-    if (emptyMsg) {
-      emptyMsg.textContent = "تعذّر تحميل الأخبار حالياً، يرجى المحاولة لاحقاً.";
-      emptyMsg.hidden = false;
-    }
-    return;
-  }
+  const newsData = (Array.isArray(window.NEWS_DATA) ? [...window.NEWS_DATA] : [])
+    .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
 
   if (emptyMsg) {
     emptyMsg.textContent = "لا توجد أخبار ضمن هذه الفلترة.";

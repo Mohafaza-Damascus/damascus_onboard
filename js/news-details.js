@@ -1,4 +1,4 @@
-document.addEventListener("DOMContentLoaded", async () => {
+document.addEventListener("DOMContentLoaded", () => {
   const NEWS_TYPES = {
     news: "خبر",
     activity: "أنشطة المحافظة",
@@ -53,24 +53,9 @@ document.addEventListener("DOMContentLoaded", async () => {
     `<span class="news-type" data-kind="${escapeHtml(item.type)}">${escapeHtml(typeLabel(item))}</span>`;
 
   const articleEl = document.getElementById("newsArticle");
-  articleEl.innerHTML = `<p class="article-loading">جاري تحميل الخبر...</p>`;
 
-  let news = [];
-  try {
-    news = await window.NewsAPI.fetchNews();
-  } catch (err) {
-    console.error("Failed to load news details from API:", err);
-    document.title = "تعذّر تحميل الخبر - محافظة دمشق";
-    articleEl.innerHTML = `
-      <div class="article-missing">
-        <h1>تعذّر تحميل الخبر</h1>
-        <p>حدث خطأ أثناء الاتصال بالخادم، يرجى المحاولة لاحقاً.</p>
-        <a href="news.html">العودة</a>
-      </div>`;
-    document.getElementById("articleSidebar").hidden = true;
-    document.getElementById("relatedNews").hidden = true;
-    return;
-  }
+  const news = (Array.isArray(window.NEWS_DATA) ? [...window.NEWS_DATA] : [])
+    .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
 
   const id = new URLSearchParams(window.location.search).get("id");
   const item = news.find((n) => String(n.id) === String(id));
