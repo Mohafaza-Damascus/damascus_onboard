@@ -1,3 +1,41 @@
+@font-face {
+  font-family: "Qomra";
+  src:
+    url("../assets/fonts/itf_qomra_arabic_fonts/itfQomraArabic-Regular.woff2") format("woff2"),
+    url("../assets/fonts/itf_qomra_arabic_fonts/itfQomraArabic-Regular.woff") format("woff");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Qomra";
+  src:
+    url("../assets/fonts/itf_qomra_arabic_fonts/itfQomraArabic-Medium.woff2") format("woff2"),
+    url("../assets/fonts/itf_qomra_arabic_fonts/itfQomraArabic-Medium.woff") format("woff");
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Qomra";
+  src:
+    url("../assets/fonts/itf_qomra_arabic_fonts/itfQomraArabic-Bold.woff2") format("woff2"),
+    url("../assets/fonts/itf_qomra_arabic_fonts/itfQomraArabic-Bold.woff") format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Qomra";
+  src:
+    url("../assets/fonts/itf_qomra_arabic_fonts/itfQomraArabic-Black.woff2") format("woff2"),
+    url("../assets/fonts/itf_qomra_arabic_fonts/itfQomraArabic-Black.woff") format("woff");
+  font-weight: 800 900;
+  font-display: swap;
+}
+
+
+
 :root {
   --cg-green: #064239;
   --cg-green-deep: #032d27;
