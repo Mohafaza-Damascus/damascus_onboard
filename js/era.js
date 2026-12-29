@@ -114,6 +114,13 @@ let storyIndex = 0;
 let busy = false;
 let acc = 0;
 let last = 0;
+
+let autoPlaying = false;
+let autoStarted = false;
+let autoCompleted = false;
+let autoCancelled = false;
+
+
 const cards = Array.from(
   cardsContainer.querySelectorAll(":scope > .era-story__card"),
 );
@@ -203,47 +210,63 @@ function animateRoll(from, to, duration, card) {
     requestAnimationFrame(tick);
   });
 }
+
 async function go(nextIndex) {
-  if (busy || nextIndex < 0 || nextIndex >= cards.length || nextIndex === storyIndex) return;
+  if (
+    busy ||
+    nextIndex < 0 ||
+    nextIndex >= cards.length ||
+    nextIndex === storyIndex
+  ) return;
 
   busy = true;
   acc = 0;
 
- const oldCard = cards[storyIndex];
-const newCard = cards[nextIndex];
+  const oldCard = cards[storyIndex];
+  const newCard = cards[nextIndex];
 
-// إخفاء الكارد التالي قبل بدء طي الكارد الحالي
-newCard.style.visibility = "hidden";
-newCard.style.opacity = "0";
+  try {
+    // إخفاء الكارد الجديد قبل بداية الحركة
+    newCard.style.visibility = "hidden";
+    newCard.style.opacity = "0";
 
-try {
-  const oldRoll = createRollLayer(oldCard, storyIndex);
+    // إنشاء طبقة الأسطوانة من الكارد الحالي
+    const oldRoll = createRollLayer(oldCard, storyIndex);
+
+    // إخفاء الكارد الأصلي حتى لا يظهر خلف الأسطوانة
     oldCard.style.visibility = "hidden";
-oldCard.style.opacity = "0";
+    oldCard.style.opacity = "0";
 
-await animateRoll(0, 1, 1300, oldCard);
+    // طي الكارد الحالي
+    await animateRoll(0, 1, 1300, oldCard);
+
     oldRoll.remove();
     rollLayer = null;
     rollLayerIndex = -1;
 
-    oldCard.style.visibility = "hidden";
-    oldCard.style.opacity = "0";
-
+    // الانتقال للكارد الجديد
     storyIndex = nextIndex;
 
-   newCard.style.visibility = "hidden";
-newCard.style.opacity = "0";
-newCard.scrollTop = 0;
+    newCard.scrollTop = 0;
 
+    // إنشاء طبقة الأسطوانة للكارد الجديد
     const newRoll = createRollLayer(newCard, storyIndex);
 
+    newCard.style.visibility = "hidden";
+    newCard.style.opacity = "0";
+
+    // فتح الكارد الجديد
     poseRoll(1, newCard);
-await animateRoll(1, 0, 1400, newCard);
-newCard.style.visibility = "visible";
-newCard.style.opacity = "1";
+    await animateRoll(1, 0, 1400, newCard);
+
+    // إظهار الكارد الجديد بعد انتهاء الحركة
+    newCard.style.visibility = "visible";
+    newCard.style.opacity = "1";
+
     newRoll.remove();
     rollLayer = null;
     rollLayerIndex = -1;
+
   } finally {
     if (rollLayer) rollLayer.remove();
 
@@ -252,7 +275,9 @@ newCard.style.opacity = "1";
     busy = false;
     acc = 0;
   }
+   
 }
+
 function edge(direction) {
   const card = cards[storyIndex];
 
@@ -260,52 +285,14 @@ function edge(direction) {
     ? card.scrollTop + card.clientHeight >= card.scrollHeight - 4
     : card.scrollTop <= 4;
 }
-window.addEventListener(
-  "wheel",
-  (e) => {
-    const rect = storySection.getBoundingClientRect();
-
-if (
-  rect.top > 1 ||
-  rect.bottom < window.innerHeight - 1
-) {
-  return;
-}
-
-    if (busy) {
-      e.preventDefault();
-      return;
-    }
-
-    const direction = Math.sign(e.deltaY);
-    if (
-  (direction > 0 && storyIndex === cards.length - 1) ||
-  (direction < 0 && storyIndex === 0)
-) {
-  acc = 0;
-  return;
-}
-
-  if (!direction) return;
-    e.preventDefault();
-
-    if (Date.now() - last > 250) acc = 0;
-
-    last = Date.now();
-    acc += e.deltaY;
-
-    if (Math.abs(acc) > 95) {
-      go(storyIndex + Math.sign(acc));
-    }
-  },
-  { passive: false },
-);
 
  let travel = 0;
  
 
 function updateStory() {
   if (!storySection || !cardsContainer) return;
+
+if (autoPlaying || autoCompleted) return;
 
   const cards = Array.from(
    cardsContainer.querySelectorAll(":scope > .era-story__card"),
@@ -416,7 +403,78 @@ roller.style.height = `${cardRect.height}px`;
 
 measureStory();
   measure();
-   
+   // =========================================
+// AUTO STORY ROLL — التقليب التلقائي
+// =========================================
+
+const wait = async (ms) => {
+  const start = Date.now();
+
+  while (Date.now() - start < ms) {
+    if (autoCancelled) return false;
+    await new Promise((resolve) => setTimeout(resolve, 50));
+  }
+
+  return !autoCancelled;
+};
+
+async function startAutomaticStory() {
+  if (autoStarted || !cards.length) return;
+
+  autoStarted = true;
+  autoPlaying = true;
+  acc = 0;
+
+  try {
+    // الانتقال من الكارد الأول حتى الأخير
+   for (let i = storyIndex + 1; i < cards.length; i++) {
+
+  const shouldContinue = await wait(2200);
+
+  if (!shouldContinue || autoCancelled) break;
+
+  await go(i);
+
+  if (autoCancelled) break;
+}
+
+  } finally {
+    autoPlaying = false;
+    autoCompleted = true;
+
+    // تثبيت آخر كارد
+    const finalCard = cards[cards.length - 1];
+
+    finalCard.style.visibility = "visible";
+    finalCard.style.opacity = "1";
+
+    cards.forEach((card, i) => {
+      if (i !== cards.length - 1) {
+        card.style.visibility = "hidden";
+        card.style.opacity = "0";
+      }
+    });
+
+    rollEdge.style.opacity = "0";
+  }
+}
+
+// بدء الحركة عند ظهور قسم العصر
+const storyObserver = new IntersectionObserver(
+  (entries, observer) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting && !autoStarted) {
+        observer.disconnect();
+        startAutomaticStory();
+      }
+    });
+  },
+  {
+    threshold: 0.1
+  }
+);
+
+storyObserver.observe(storySection);
 const gallery = document.querySelector(".era-evidence__gallery");
 
 if (gallery) {

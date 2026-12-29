@@ -52,7 +52,8 @@
         match:
           /(Cultural-model-5|era|landmark|Damascus-album|Cultural-Details|Events-details)/i,
       },
-      { label: "دليل دمشق", href: guideHref },
+      { label: "دليل دمشق",
+         href: "https://guide.dam.gov.sy/"},
     ];
 
     const navLinks = navItems

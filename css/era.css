@@ -645,7 +645,7 @@ body {
 .era-story__card h2 {
   text-align: center;
   font-size: clamp(20px, 2.4vw, 32px);
-  margin: 20px 0 8px;
+  margin: 10px 0 8px;
   color: #103c32;
 }
 
@@ -1183,6 +1183,7 @@ body {
   }
 
   .era-story__card h2 {
-    margin-top: 8px;
+    margin-top: 40px;
   }
 }
+
