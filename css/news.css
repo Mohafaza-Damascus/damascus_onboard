@@ -873,25 +873,28 @@ body {
     align-items: stretch;
   }
 
-  .news-filters {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    padding-bottom: 4px;
-    scrollbar-width: none;
+.news-filters {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    justify-content: flex-start; /* أو center إذا بدك ياهن بالنص */
+    gap: 8px;
   }
 
-  .news-filters::-webkit-scrollbar {
+  .news-filters-sep {
     display: none;
   }
 
   .news-filter {
-    flex: none;
+    flex: 0 0 auto;
+    padding: 7px 13px;
+    font-size: 0.85rem;
   }
 
   .follow-us {
     width: calc(100% - 32px);
     padding: 28px 18px;
   }
+
 }
 
 @media (max-width: 419.98px) {

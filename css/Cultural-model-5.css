@@ -4400,7 +4400,7 @@ body,
   }
 
   #damascus-landmarks .dm-places__layout--fan .dm-fan {
-    --fan-w: clamp(104px, 34vw, 155px) !important;
+    --fan-w: clamp(102px, 31vw, 150px) !important;
     height: clamp(210px, 54vw, 300px) !important;
     overflow: hidden !important;
     perspective: none !important;

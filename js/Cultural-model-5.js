@@ -787,18 +787,21 @@ if (farNames.includes(name)) {
       return side * (rank + 0.5);
     };
 
-    function slotConfig(offset) {
+function slotConfig(offset) {
       const distance = Math.abs(offset);
+      const isMobile = window.innerWidth <= 900;
+      const cw = cards[0].offsetWidth;
 
       const d = HALF ? offset / HALF : 0;
       const a = Math.abs(d);
 
-      const maxShift = Math.max(120, fan.clientWidth / 2 - cards[0].offsetWidth * 0.55);
+      const frontGap = isMobile ? 16 : 24;
+      const frontCenter = cw * 0.5 + frontGap / 2;
 
-      const centerSpread = Math.min(0.48, (cards[0].offsetWidth * 0.55) / maxShift);
+      const maxShift = Math.max(frontCenter + 12, fan.clientWidth / 2 - cw * 0.52);
+      const centerSpread = Math.min(0.65, frontCenter / maxShift);
 
       const progress = Math.max(0, (distance - 0.5) / Math.max(0.001, HALF - 0.5));
-
       const spread = centerSpread + (1 - centerSpread) * progress;
 
       return {
@@ -811,10 +814,17 @@ if (farNames.includes(name)) {
     }
 
     function units() {
-      const w = fan.clientWidth,
-        cw = cards[0].offsetWidth,
-        ch = cards[0].offsetHeight;
-      return { x: Math.max(4, (w / 2 - cw * 0.55) / 30), y: ch / 30 };
+      const w = fan.clientWidth;
+      const cw = cards[0].offsetWidth;
+      const ch = cards[0].offsetHeight;
+      const isMobile = window.innerWidth <= 900;
+      const frontGap = isMobile ? 16 : 24;
+      const frontCenter = cw * 0.5 + frontGap / 2;
+
+      return {
+        x: Math.max(frontCenter + 12, w / 2 - cw * 0.52) / 30,
+        y: ch / 30,
+      };
     }
 
     function place(card, offset, u) {
