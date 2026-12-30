@@ -519,17 +519,28 @@ body {
     padding: 20px 16px;
   }
 }
-
-/* =====================================
-   الطباعة
-===================================== */
+.print-official-header,
+.print-official-footer {
+  display: none;
+}
 
 @media print {
-  body {
-    background: #fff;
+  @page {
+    size: A4 portrait;
+    margin: 14mm 14mm 16mm;
   }
 
-  body::before,
+  html,
+  body {
+    background: #fff !important;
+    color: #1a2623 !important;
+    font-size: 12pt !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+ body::before,
+  #site-header,
+  #site-footer,
   .header,
   .footer,
   .a11y-btn,
@@ -537,52 +548,221 @@ body {
   .sd-copy,
   .sd-tabs,
   .sd-feedback,
-  .sd-back {
+  .sd-back,
+  .sd-aside .sd-divider,
+  .sd-aside-section {
     display: none !important;
   }
 
-  .sd-layout {
-    display: block;
-    padding-bottom: 0;
-  }
-
-  .sd-hero {
-    padding: 0 0 16px;
-    background: none;
-    box-shadow: none;
-    clip-path: none;
-  }
-
-  .sd-aside {
-    margin: 0 0 16px;
-    box-shadow: none;
-  }
-
-  .sd-panel[hidden] {
+  main,
+  .container.sd-layout {
     display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
   }
 
-  .sd-print-title {
+  .print-official-header {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+    border-bottom: 2.5px solid #064239;
+    position: relative;
+  }
+
+  .print-official-header::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: -6px;
+    height: 1.5px;
+    background: #be9c5a;
+  }
+
+  .print-official-header__brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .print-official-header__brand img {
+    width: 62px;
+    height: 62px;
+    object-fit: contain;
+  }
+
+  .print-official-header__brand strong {
     display: block;
+    font-size: 11pt;
+    color: #5a6660;
+    font-weight: 600;
+  }
+
+  .print-official-header__brand span {
+    display: block;
+    font-size: 17pt;
+    color: #064239;
+    font-weight: 800;
+    line-height: 1.25;
+  }
+
+  .print-official-header__brand small {
+    display: block;
+    font-size: 9.5pt;
+    color: #8a6d3b;
+    font-weight: 700;
+  }
+
+  .print-official-header__meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    font-size: 9.5pt;
+    color: #55615c;
+  }
+
+  .print-official-header__meta span:first-child {
+    padding: 3px 10px;
+    border: 1px solid #be9c5a;
+    border-radius: 4px;
+    color: #064239;
+    font-weight: 700;
+  }
+
+  .sd-hero__head {
+    display: block !important;
+    margin-top: 8px !important;
+    margin-bottom: 14px !important;
+    padding: 12px 16px !important;
+    border: 1px solid #d5cebf !important;
+    border-right: 4px solid #064239 !important;
+    border-radius: 6px !important;
+    background: #f8f6f0 !important;
+  }
+
+  .sd-hero h1 {
+    font-size: 16pt !important;
+    color: #064239 !important;
+    margin: 0 0 6px !important;
+  }
+
+  .sd-hero__desc {
+    padding-bottom: 0 !important;
+    margin-top: 0 !important;
+    font-size: 11pt !important;
+    line-height: 1.65 !important;
+    color: #34413c !important;
+  }
+  .sd-aside {
+    margin: 0 0 18px !important;
+    padding: 0 !important;
+    border: 1px solid #d5cebf !important;
+    border-radius: 6px !important;
+    background: #fff !important;
+    box-shadow: none !important;
+    overflow: hidden;
+  }
+
+  .sd-facts {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)) !important;
+    gap: 0 !important;
+  }
+
+  .sd-fact {
+    padding: 10px 14px !important;
+    border-left: 1px solid #e4e0d6 !important;
+  }
+
+  .sd-fact:last-child {
+    border-left: 0 !important;
+  }
+
+  .sd-fact dt {
+    font-size: 9.5pt !important;
+    color: #8a6d3b !important;
+    margin-bottom: 2px !important;
+  }
+
+  .sd-fact dd {
+    padding-inline-start: 0 !important;
+    margin-top: 2px !important;
+    font-size: 10.5pt !important;
+    font-weight: 700 !important;
+    color: #064239 !important;
+  }
+
+  .sd-main {
+    margin-top: 0 !important;
   }
 
   .sd-sections {
-    gap: 16px;
+    gap: 14px !important;
   }
 
   .sd-section {
-    padding: 12px 0;
+    padding: 12px 16px !important;
+    border: 1px solid #e2ddd2 !important;
+    border-radius: 6px !important;
+    background: #fff !important;
     break-inside: avoid;
   }
 
   .sd-section-title {
-    display: block;
+    margin-bottom: 8px !important;
+    padding-bottom: 5px !important;
+    border-bottom: 1px solid #e6dfd1 !important;
+    font-size: 12.5pt !important;
+    color: #064239 !important;
   }
+
+  .sd-list li {
+    font-size: 10.5pt !important;
+    line-height: 1.75 !important;
+    margin-bottom: 3px !important;
+    color: #1f2b27 !important;
+  }
+
+  .sd-list li::before {
+    color: #8a6d3b !important;
+    min-width: 22px !important;
+  }
+
+  .print-official-footer {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 22px;
+    padding-top: 10px;
+    border-top: 1px solid #cfcabd;
+    font-size: 8.5pt;
+    color: #66736c;
+  }
+  main > section:not(#serviceLayout),
+section[aria-labelledby="esgFeedbackTitle"],
+.sd-feedback,
+#open-ai-chat,
+#ai-chat-btn,
+#ai-chat-panel,
+[id*="ai-chat"],
+[class*="ai-chat"] {
+  display: none !important;
+}
+.sd-list li {
+  direction: rtl;
+  unicode-bidi: isolate;
+  break-inside: avoid;
 }
 
-/* =====================================
-   الفاصل الجانبي
-===================================== */
+.sd-fact {
+  break-inside: avoid;
+}
+}
+
 
 .sd-aside .sd-divider:last-of-type {
   margin-bottom: 10px;
@@ -598,6 +778,20 @@ body {
     <div id="site-header" data-active="خدمات"></div>
 
     <main>
+      <header class="print-official-header" aria-hidden="true">
+        <div class="print-official-header__brand">
+          <img src="../../images/brand/logo.png" alt="شعار محافظة دمشق" />
+          <div>
+            <strong>الجمهورية العربية السورية</strong>
+            <span>محافظة دمشق</span>
+            <small>دليل المعاملات والخدمات الورقية</small>
+          </div>
+        </div>
+        <div class="print-official-header__meta">
+          <span>وثيقة استرشادية</span>
+          <span id="printDate"></span>
+        </div>
+      </header>
       <div class="container sd-layout" id="serviceLayout">
         <header class="sd-hero">
          
@@ -685,6 +879,9 @@ body {
           </a>
         </div>
       </section>
+      <footer class="print-official-footer" aria-hidden="true">
+        <span>صادر عن البوابة الإلكترونية الرسمية لمحافظة دمشق</span>
+      </footer>
     </main>
 
     <div id="site-footer"></div>

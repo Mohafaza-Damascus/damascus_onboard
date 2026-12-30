@@ -23,7 +23,16 @@ document.addEventListener("DOMContentLoaded", () => {
   showList("stepsList", service.stages, "لم تتم إضافة خطوات لهذه الخدمة.");
   showList("papersList", service.papers, "لم تتم إضافة أوراق مطلوبة لهذه الخدمة.");
   showList("feesList", service.fees, "لم تتم إضافة رسوم لهذه الخدمة.");
-
+  const printDateEl = document.getElementById("printDate");
+    if (printDateEl) {
+      printDateEl.textContent =
+        "تاريخ الطباعة: " +
+        new Date().toLocaleDateString("ar-SY-u-nu-latn", {
+          day: "numeric",
+          month: "long",
+          year: "numeric",
+        });
+    }
   document.getElementById("printBtn").addEventListener("click", () => window.print());
 
   const copyButton = document.getElementById("copyLinkBtn");

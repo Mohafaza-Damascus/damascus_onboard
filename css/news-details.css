@@ -320,6 +320,13 @@
   .related-grid {
     grid-template-columns: 1fr;
   }
+  .main-content-wrapper,
+  .article-layout,
+  .news-article {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+  
 }
 
 @media print {
@@ -341,6 +348,8 @@
   }
 }
 .article-back-wrap {
+  display: flex;
+  justify-content: flex-end;
   margin-bottom: 14px;
 }
 
@@ -348,13 +357,13 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  padding: 0;
   color: var(--green-900, #064239);
   font-size: 0.95rem;
   font-weight: 700;
   line-height: 1;
   text-decoration: none;
   transition: color 180ms ease, transform 180ms ease;
-  padding-right:1170PX;
 }
 
 .article-back-link:hover {
